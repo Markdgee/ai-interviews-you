@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Hello World UFO Party</title>
+<style>
+body{
+  margin:0;overflow:hidden;height:100vh;
+  font-family:Arial,sans-serif;
+  transition:background .5s;
+  background:#000;color:white;
+}
+#hello{
+  position:absolute;left:50%;top:80px;
+  transform:translateX(-50%);
+  font-size:3rem;
+}
+button{
+  padding:10px 15px;margin:5px;
+  font-size:16px;
+}
+.controls{
+  position:fixed;bottom:20px;width:100%;
+  text-align:center;z-index:999;
+}
+.alien,.ufo,.cow,.star{
+  position:absolute;user-select:none;
+}
+.alien{font-size:40px;animation:bob 2s ease-in-out infinite;}
+.ufo{font-size:60px;}
+.cow{font-size:35px;}
+.star{font-size:12px;color:gold;}
+@keyframes bob{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-15px)}
+}
+</style>
+</head>
+<body>
+
+<h1 id="hello">Hello World!</h1>
+
+<div class="controls">
+  <button onclick="moveBox()">Move Something</button>
+  <button onclick="partyMode()">Alien Party Mode</button>
+</div>
+
+<script>
+const body=document.body;
+
+// stars
+for(let i=0;i<60;i++){
+  let s=document.createElement("div");
+  s.className="star";
+  s.innerHTML="✦";
+  s.style.left=Math.random()*innerWidth+"px";
+  s.style.top=Math.random()*innerHeight+"px";
+  body.appendChild(s);
+}
+
+// aliens
+for(let i=0;i<8;i++){
+  let a=document.createElement("div");
+  a.className="alien";
+  a.innerHTML="👽";
+  a.style.left=Math.random()*innerWidth+"px";
+  a.style.top=Math.random()*innerHeight+"px";
+  body.appendChild(a);
+}
+
+// UFOs and cows
+for(let i=0;i<3;i++){
+  let u=document.createElement("div");
+  let c=document.createElement("div");
+
+  u.className="ufo";
+  c.className="cow";
+
+  u.innerHTML="🛸";
+  c.innerHTML="🐄";
+
+  let x=Math.random()*innerWidth;
+  u.style.left=x+"px";
+  u.style.top=(50+i*120)+"px";
+
+  c.style.left=(x+15)+"px";
+  c.style.top=(140+i*120)+"px";
+
+  body.appendChild(u);
+  body.appendChild(c);
+
+  let cowY=140+i*120;
+  setInterval(()=>{
+    cowY-=1;
+    if(cowY<70+i*120) cowY=140+i*120;
+    c.style.top=cowY+"px";
+  },30);
+}
+
+function moveBox(){
+  document.body.style.background=
+    `hsl(${Math.random()*360},70%,15%)`;
+}
+
+let bouncing=false;
+function partyMode(){
+  document.body.style.background=
+    `hsl(${Math.random()*360},80%,20%)`;
+
+  if(!bouncing){
+    bouncing=true;
+    const h=document.getElementById("hello");
+    let x=200,y=120,dx=4,dy=3;
+
+    setInterval(()=>{
+      x+=dx;y+=dy;
+      if(x<0||x+h.offsetWidth>innerWidth)dx=-dx;
+      if(y<0||y+h.offsetHeight>innerHeight)dy=-dy;
+      h.style.left=x+"px";
+      h.style.top=y+"px";
+      h.style.transform="none";
+    },16);
+  }
+
+  // surprise: random emojis appear
+  setInterval(()=>{
+    const e=document.createElement("div");
+    e.style.position="absolute";
+    e.style.left=Math.random()*innerWidth+"px";
+    e.style.top=Math.random()*innerHeight+"px";
+    e.style.fontSize=(20+Math.random()*40)+"px";
+    e.innerHTML=["🚀","👾","🌈","⭐","🪐","☄️"][Math.floor(Math.random()*6)];
+    body.appendChild(e);
+
+    setTimeout(()=>e.remove(),4000);
+  },500);
+}
+</script>
+
+</body>
+</html>
